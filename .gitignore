@@ -13,3 +13,4 @@ __pycache__/
 .github
 .copilot
 Requirements.md
+.pytest_cache/
