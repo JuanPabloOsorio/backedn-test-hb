@@ -103,17 +103,33 @@ class PropertyRequestHandler(BaseHTTPRequestHandler):
             status_code: HTTP status code
             body: Response body as dictionary
         """
-        self.send_response(status_code)
-        # CORS header to allow the front-end static server
-        self.send_header("Access-Control-Allow-Origin", "http://localhost:9000")
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        # Allow CORS for simple requests as well
-        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
+        try:
+            # Prepare headers
+            self.send_response(status_code)
+            self.send_header("Access-Control-Allow-Origin", "http://localhost:9000")
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            # end_headers may attempt to write; guard against client disconnects
+            try:
+                self.end_headers()
+            except BrokenPipeError:
+                # Client closed connection while sending headers
+                return
 
-        json_body = json.dumps(body, ensure_ascii=False)
-        self.wfile.write(json_body.encode("utf-8"))
+            json_body = json.dumps(body, ensure_ascii=False)
+            try:
+                self.wfile.write(json_body.encode("utf-8"))
+            except BrokenPipeError:
+                # Client closed connection before or during body write — ignore
+                return
+        except BrokenPipeError:
+            # Catch any other broken-pipe that may occur
+            return
+        except Exception:
+            # Swallow socket errors that occur when client disconnects abruptly.
+            # Let higher-level exception mapper handle/log unexpected issues.
+            return
 
     def log_message(self, format: str, *args) -> None:
         """Override default logging to use logger."""
