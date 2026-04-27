@@ -6,6 +6,7 @@
 # Squad: SubSquad activation file (local to this machine)
 .squad-workstream
 
+.vscode/
 .env
 venv/
 __pycache__/
