@@ -1,0 +1,70 @@
+{
+  "test_cases": [
+    {
+      "name": "Filter by city only",
+      "filters": {
+        "city": "Bogota"
+      }
+    },
+    {
+      "name": "Filter by year built only",
+      "filters": {
+        "year_built": 2015
+      }
+    },
+    {
+      "name": "Filter by property condition only",
+      "filters": {
+        "property_condition": "good"
+      }
+    },
+    {
+      "name": "Filter by city and year built",
+      "filters": {
+        "city": "Medellin",
+        "year_built": 2018
+      }
+    },
+    {
+      "name": "Filter by city and property condition",
+      "filters": {
+        "city": "Cali",
+        "property_condition": "excellent"
+      }
+    },
+    {
+      "name": "Filter by year built and property condition",
+      "filters": {
+        "year_built": 2010,
+        "property_condition": "fair"
+      }
+    },
+    {
+      "name": "Filter by all three criteria",
+      "filters": {
+        "city": "Cartagena",
+        "year_built": 2012,
+        "property_condition": "good"
+      }
+    },
+    {
+      "name": "No filters - list all properties",
+      "filters": {}
+    },
+    {
+      "name": "Filter by city Bogota year 2020",
+      "filters": {
+        "city": "Bogota",
+        "year_built": 2020
+      }
+    },
+    {
+      "name": "Multiple condition values testing",
+      "filters": {
+        "city": "Barranquilla",
+        "year_built": 2005,
+        "property_condition": "needs_repair"
+      }
+    }
+  ]
+}
