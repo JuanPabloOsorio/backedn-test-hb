@@ -1,0 +1,157 @@
+/* Simple, responsive styles */
+:root {
+  --bg: #f7f9fb;
+  --card: #fff;
+  --muted: #6b7280;
+  --accent: #7c00ff;
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: #0f172a
+}
+
+.site-header {
+  padding: 1rem;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.25rem
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .95rem
+}
+
+.container {
+  max-width: 1100px;
+  margin: 1rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1rem
+}
+
+.filters {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04)
+}
+
+.filter-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: .75rem
+}
+
+.filter-row label {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-bottom: .35rem
+}
+
+.filter-row select,
+.filter-row input {
+  padding: .5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px
+}
+
+.filter-row button {
+  padding: .5rem .75rem;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer
+}
+
+.results {
+  min-height: 60vh
+}
+
+#messages {
+  margin-bottom: .5rem;
+  color: var(--muted)
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem
+}
+
+.card {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  display: flex;
+  flex-direction: column
+}
+
+.card h3 {
+  margin: 0 0 .25rem;
+  font-size: 1rem
+}
+
+.meta {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: .5rem
+}
+
+.meta.price {
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: .5rem;
+  margin-bottom: .5rem
+}
+
+.description {
+  flex: 1;
+  color: #111827
+}
+
+.badge {
+  display: inline-block;
+  padding: .25rem .5rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  background: var(--accent);
+  color: #ffffff
+}
+
+.status {
+  margin-top: .5rem
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: .85rem
+}
+
+/* responsive */
+@media (max-width:900px) {
+  .container {
+    grid-template-columns: 1fr
+  }
+
+  .filters {
+    order: 2
+  }
+}

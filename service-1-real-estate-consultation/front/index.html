@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Listado de Propiedades</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Listado de Propiedades</h1>
+    <p class="subtitle">Filtrar propiedades por ciudad, año de construcción y estado</p>
+  </header>
+
+  <main class="container">
+    <section class="filters" aria-label="Filters">
+      <div class="filter-row">
+        <label for="city">Ciudad</label>
+        <select id="city">
+          <option value="">Seleccione una ciudad</option>
+          <option value="Bogota">Bogotá</option>
+          <option value="Medellin">Medellín</option>
+          <option value="Cali">Cali</option>
+          <option value="Barranquilla">Barranquilla</option>
+          <option value="Cartagena">Cartagena</option>
+          <option value="Cucuta">Cúcuta</option>
+          <option value="Bucaramanga">Bucaramanga</option>
+          <option value="Pereira">Pereira</option>
+          <option value="Santa Marta">Santa Marta</option>
+          <option value="Ibague">Ibagué</option>
+          <option value="Manizales">Manizales</option>
+          <option value="Pasto">Pasto</option>
+          <option value="Montería">Montería</option>
+          <option value="Villavicencio">Villavicencio</option>
+          <option value="Neiva">Neiva</option>
+          <option value="Armenia">Armenia</option>
+          <option value="Sincelejo">Sincelejo</option>
+          <option value="Popayán">Popayán</option>
+          <option value="Riohacha">Riohacha</option>
+          <option value="Valledupar">Valledupar</option>
+          <option value="Tunja">Tunja</option>
+          <option value="Yopal">Yopal</option>
+          <option value="Floridablanca">Floridablanca</option>
+          <option value="Envigado">Envigado</option>
+          <option value="Itagüí">Itagüí</option>
+          <option value="Rionegro">Rionegro</option>
+          <option value="Buenaventura">Buenaventura</option>
+          <option value="Palmira">Palmira</option>
+          <option value="Bello">Bello</option>
+        </select>
+      </div>
+
+      <div class="filter-row">
+        <label for="year">Año de construcción</label>
+        <input id="year" type="number" inputmode="numeric" placeholder="p.ej. 1990" min="1800" max="2100">
+      </div>
+
+      <div class="filter-row">
+        <label for="status">Estado</label>
+        <select id="status">
+          <option value="">Cualquier estado</option>
+          <option value="pre_venta">Pre venta</option>
+          <option value="vendido">Vendida</option>
+          <option value="en_venta">En venta</option>
+        </select>
+      </div>
+
+      <div class="filter-row">
+        <button id="reset">Restablecer</button>
+      </div>
+    </section>
+
+    <section class="results">
+      <div id="messages" role="status" aria-live="polite"></div>
+      <div id="list" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
