@@ -130,3 +130,43 @@ class StatusHistoryRepository(IStatusHistoryRepository):
             return {row.property_id: row for row in rows}
         except Exception:
             return {}
+
+    def get_latest_by_status_id(self, status_id: int) -> Dict[int, StatusHistoryDB]:
+        """
+        Get the latest status history entry for all properties with a specific status_id.
+
+        Used for filtering properties by their current status.
+
+        Args:
+            status_id: Status ID to filter by
+
+        Returns:
+            Dict mapping property_id -> latest StatusHistoryDB for properties with that status
+        """
+        try:
+            # Subquery: for each property, get the max(update_date) without any filter
+            subq = (
+                select(
+                    StatusHistoryDB.property_id,
+                    func.max(StatusHistoryDB.update_date).label("max_date"),
+                )
+                .group_by(StatusHistoryDB.property_id)
+                .subquery()
+            )
+
+            # Join to find latest status_history records with the requested status_id
+            statement = (
+                select(StatusHistoryDB)
+                .join(
+                    subq,
+                    (StatusHistoryDB.property_id == subq.c.property_id)
+                    & (StatusHistoryDB.update_date == subq.c.max_date),
+                )
+                .where(StatusHistoryDB.status_id == status_id)
+            )
+
+            rows = self.session.exec(statement).all()
+
+            return {row.property_id: row for row in rows}
+        except Exception:
+            return {}
