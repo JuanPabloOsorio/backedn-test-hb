@@ -16,12 +16,12 @@ class PropertyStatus(str, Enum):
 class PropertyFilters:
     year_built: int | None = None
     city: str | None = None
-    condition: str | None = None
+    status: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "city", self._normalize_optional_text(self.city))
         object.__setattr__(
-            self, "condition", self._normalize_optional_text(self.condition)
+            self, "status", self._normalize_optional_text(self.status)
         )
 
     @staticmethod
@@ -76,11 +76,6 @@ class Property:
             return False
         if filters.city is not None and self.city.casefold() != filters.city.casefold():
             return False
-        if filters.condition is not None:
-            if self.condition is None:
-                return False
-            if self.condition.casefold() != filters.condition.casefold():
-                return False
         return True
 
     def to_visible_payload(self) -> dict[str, Any]:
