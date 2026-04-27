@@ -73,3 +73,18 @@ class IStatusHistoryRepository(ABC):
             Dict mapping property_id -> latest StatusHistoryDB
         """
         pass
+
+    @abstractmethod
+    def get_latest_by_status_id(self, status_id: int) -> dict[int, StatusHistoryDB]:
+        """
+        Get the latest status history entry for all properties with a specific status_id.
+
+        Used for filtering properties by their current status.
+
+        Args:
+            status_id: Status ID to filter by
+
+        Returns:
+            Dict mapping property_id -> latest StatusHistoryDB for properties with that status
+        """
+        pass
