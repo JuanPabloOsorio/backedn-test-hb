@@ -8,11 +8,11 @@ class PropertyFilterRequest(BaseModel):
     """
     Pydantic model for incoming filter parameters.
 
-    Allows filtering properties by property_condition, city, and/or year_built.
+    Allows filtering properties by status, city, and/or year_built.
     All fields are optional to support partial filtering.
     """
 
-    property_condition: Optional[str] = None
+    status: Optional[str] = None
     city: Optional[str] = None
     year_built: Optional[int] = None
 

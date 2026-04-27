@@ -36,7 +36,7 @@ class PropertyHandler:
         Converts query parameters to appropriate types and validates using Pydantic.
 
         Args:
-            query_string: URL query string (e.g., "city=Madrid&year_built=2020&property_condition=new")
+            query_string: URL query string (e.g., "city=Madrid&year_built=2020&status=pre_venta")
 
         Returns:
             PropertyFilterRequest: Validated filter request object
@@ -48,8 +48,8 @@ class PropertyHandler:
 
         filters: Dict[str, Any] = {}
 
-        if "property_condition" in parsed:
-            filters["property_condition"] = parsed["property_condition"][0]
+        if "status" in parsed:
+            filters["status"] = parsed["status"][0]
 
         if "city" in parsed:
             filters["city"] = parsed["city"][0]
@@ -92,7 +92,7 @@ class PropertyHandler:
         
         # Convert API filter request to domain model
         domain_filters = PropertyFilters(
-            condition=filters.property_condition,
+            status=filters.status,
             year_built=filters.year_built,
             city=filters.city,
         )

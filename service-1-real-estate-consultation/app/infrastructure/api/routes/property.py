@@ -20,11 +20,21 @@ class PropertyRequestHandler(BaseHTTPRequestHandler):
         path = parsed_path.path
         query_string = parsed_path.query or ""
 
-        # Route handling
-        if path == "/property":
+        # Route handling: accept both /property and /properties for compatibility
+        if path in ("/property", "/properties"):
             self._handle_get_property(query_string)
         else:
             self._handle_404()
+
+    def do_OPTIONS(self) -> None:
+        """Handle CORS preflight requests."""
+        self.send_response(204)
+        # Allow only the static server origin
+        self.send_header("Access-Control-Allow-Origin", "http://localhost:9000")
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Max-Age", "3600")
+        self.end_headers()
 
     def _handle_get_property(self, query_string: str) -> None:
         """Handle GET /property request."""
@@ -94,7 +104,12 @@ class PropertyRequestHandler(BaseHTTPRequestHandler):
             body: Response body as dictionary
         """
         self.send_response(status_code)
+        # CORS header to allow the front-end static server
+        self.send_header("Access-Control-Allow-Origin", "http://localhost:9000")
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        # Allow CORS for simple requests as well
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 
         json_body = json.dumps(body, ensure_ascii=False)
