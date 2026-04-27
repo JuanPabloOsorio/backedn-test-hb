@@ -20,13 +20,13 @@ class PropertyFilterRequestTests(unittest.TestCase):
         filter_data = {
             "year_built": 2020,
             "city": "Bogota",
-            "property_condition": "nuevo",
+            "status": "nuevo",
         }
         filter_request = PropertyFilterRequest(**filter_data)
 
         self.assertEqual(filter_request.year_built, 2020)
         self.assertEqual(filter_request.city, "Bogota")
-        self.assertEqual(filter_request.property_condition, "nuevo")
+        self.assertEqual(filter_request.status, "nuevo")
 
     def test_valid_filter_with_single_parameter(self) -> None:
         """Test PropertyFilterRequest accepts single filter parameter."""
@@ -35,20 +35,20 @@ class PropertyFilterRequestTests(unittest.TestCase):
 
         self.assertEqual(filter_request.city, "Medellin")
         self.assertIsNone(filter_request.year_built)
-        self.assertIsNone(filter_request.property_condition)
+        self.assertIsNone(filter_request.status)
 
     def test_filter_with_empty_optional_fields(self) -> None:
         """Test PropertyFilterRequest handles optional fields being None."""
         filter_data = {
             "year_built": None,
             "city": None,
-            "property_condition": None,
+            "status": None,
         }
         filter_request = PropertyFilterRequest(**filter_data)
 
         self.assertIsNone(filter_request.year_built)
         self.assertIsNone(filter_request.city)
-        self.assertIsNone(filter_request.property_condition)
+        self.assertIsNone(filter_request.status)
 
     def test_filter_validation_passes(self) -> None:
         """Test PropertyFilterRequest with no parameters creates valid instance."""
@@ -56,7 +56,7 @@ class PropertyFilterRequestTests(unittest.TestCase):
 
         self.assertIsNone(filter_request.year_built)
         self.assertIsNone(filter_request.city)
-        self.assertIsNone(filter_request.property_condition)
+        self.assertIsNone(filter_request.status)
 
 
 class PropertyResponseTests(unittest.TestCase):
@@ -168,7 +168,7 @@ class PropertiesListResponseTests(unittest.TestCase):
                 "description": "New construction",
             },
         ]
-        filters = {"year_built": 2020, "city": "Bogota", "property_condition": None}
+        filters = {"year_built": 2020, "city": "Bogota", "status": None}
 
         list_data = {
             "properties": properties,
@@ -208,7 +208,7 @@ class PropertiesListResponseTests(unittest.TestCase):
         filters = {
             "year_built": 2015,
             "city": "Cali",
-            "property_condition": "usado",
+            "status": "usado",
         }
 
         list_data = {
@@ -220,7 +220,7 @@ class PropertiesListResponseTests(unittest.TestCase):
 
         self.assertEqual(response.filters_applied.year_built, 2015)
         self.assertEqual(response.filters_applied.city, "Cali")
-        self.assertEqual(response.filters_applied.property_condition, "usado")
+        self.assertEqual(response.filters_applied.status, "usado")
 
 
 class ErrorResponseTests(unittest.TestCase):

@@ -85,7 +85,7 @@ class PropertyRequestHandlerTests(unittest.TestCase):
 
     def test_get_property_endpoint_with_all_filters_returns_200(self):
         """Test GET /properties with all filters returns 200 status code."""
-        query_string = "city=Barcelona&year_built=2020&property_condition=good"
+        query_string = "city=Barcelona&year_built=2020&status=pre_venta"
         filters = self.handler.parse_query_params(query_string)
         response_dict = self.handler.handle_get_properties(filters)
         status_code, json_body = create_response(200, response_dict)
@@ -94,7 +94,7 @@ class PropertyRequestHandlerTests(unittest.TestCase):
         response_data = json.loads(json_body)
         self.assertEqual(response_data["filters_applied"]["city"], "Barcelona")
         self.assertEqual(response_data["filters_applied"]["year_built"], 2020)
-        self.assertEqual(response_data["filters_applied"]["property_condition"], "good")
+        self.assertEqual(response_data["filters_applied"]["status"], "pre_venta")
 
     def test_get_property_endpoint_returns_json_content_type(self):
         """Test that /properties endpoint returns JSON Content-Type header."""
@@ -294,7 +294,7 @@ class HTTPErrorHandlingTests(unittest.TestCase):
         
         self.assertIsNone(filters.city)
         self.assertIsNone(filters.year_built)
-        self.assertIsNone(filters.property_condition)
+        self.assertIsNone(filters.status)
 
     def test_partial_filter_request(self):
         """Test request with only city filter."""
@@ -303,14 +303,14 @@ class HTTPErrorHandlingTests(unittest.TestCase):
         
         self.assertEqual(filters.city, "Valencia")
         self.assertIsNone(filters.year_built)
-        self.assertIsNone(filters.property_condition)
+        self.assertIsNone(filters.status)
 
     def test_response_with_valid_filter_structure(self):
         """Test response maintains valid filter structure."""
         filters = PropertyFilterRequest(
             city="Madrid",
             year_built=2020,
-            property_condition="new"
+            status="pre_venta"
         )
         response = PropertiesListResponse(
             properties=[],
@@ -321,7 +321,7 @@ class HTTPErrorHandlingTests(unittest.TestCase):
         response_dict = response.model_dump(mode="json")
         self.assertEqual(response_dict["filters_applied"]["city"], "Madrid")
         self.assertEqual(response_dict["filters_applied"]["year_built"], 2020)
-        self.assertEqual(response_dict["filters_applied"]["property_condition"], "new")
+        self.assertEqual(response_dict["filters_applied"]["status"], "pre_venta")
 
 
 if __name__ == "__main__":

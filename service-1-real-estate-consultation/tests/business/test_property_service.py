@@ -41,7 +41,7 @@ class PropertyServiceTests(unittest.TestCase):
 
     def test_search_with_city_filter(self) -> None:
         """Test searching with city filter."""
-        filters = PropertyFilters(city="Bogota", year_built=None, condition=None)
+        filters = PropertyFilters(city="Bogota", year_built=None, status=None)
         properties_db = [
             PropertyDB(
                 id=1, address="123 Main St", city="Bogota", price=250000000,
@@ -58,7 +58,7 @@ class PropertyServiceTests(unittest.TestCase):
 
     def test_search_with_year_built_filter(self) -> None:
         """Test searching with year_built filter."""
-        filters = PropertyFilters(year_built=2015, city=None, condition=None)
+        filters = PropertyFilters(year_built=2015, city=None, status=None)
         properties_db = [
             PropertyDB(
                 id=3, address="789 Elm St", city="Cali", price=150000000,
@@ -74,7 +74,7 @@ class PropertyServiceTests(unittest.TestCase):
 
     def test_search_with_multiple_filters(self) -> None:
         """Test searching with multiple filters."""
-        filters = PropertyFilters(city="Medellin", year_built=2018, condition=None)
+        filters = PropertyFilters(city="Medellin", year_built=2018, status=None)
         properties_db = [
             PropertyDB(
                 id=2, address="456 Oak Ave", city="Medellin", price=350000000,
@@ -93,7 +93,7 @@ class PropertyServiceTests(unittest.TestCase):
         """Test searching raises NoResultsError when no properties match."""
         from app.business.exceptions import NoResultsError
         
-        filters = PropertyFilters(city="NonexistentCity", year_built=None, condition=None)
+        filters = PropertyFilters(city="NonexistentCity", year_built=None, status=None)
         self.mock_repository.get_all.return_value = []
 
         with self.assertRaises(NoResultsError):
@@ -147,7 +147,7 @@ class PropertyServiceTests(unittest.TestCase):
 
     def test_search_with_bogota_year_2020(self) -> None:
         """Test search with Bogota city and 2020 year from filters.json."""
-        filters = PropertyFilters(city="Bogota", year_built=2020, condition=None)
+        filters = PropertyFilters(city="Bogota", year_built=2020, status=None)
         properties_db = [
             PropertyDB(
                 id=5, address="999 Presidential Ave", city="Bogota", price=500000000,
@@ -164,7 +164,7 @@ class PropertyServiceTests(unittest.TestCase):
 
     def test_search_with_all_three_filters(self) -> None:
         """Test search with city, year, and condition filters."""
-        filters = PropertyFilters(city="Cartagena", year_built=2012, condition="good")
+        filters = PropertyFilters(city="Cartagena", year_built=2012, status="good")
         properties_db = [
             PropertyDB(
                 id=4, address="100 Colonial St", city="Cartagena", price=300000000,
@@ -181,7 +181,7 @@ class PropertyServiceTests(unittest.TestCase):
 
     def test_search_multiple_properties_with_filters(self) -> None:
         """Test searching returns multiple properties when they match filters."""
-        filters = PropertyFilters(city="Medellin", year_built=None, condition=None)
+        filters = PropertyFilters(city="Medellin", year_built=None, status=None)
         properties_db = [
             PropertyDB(
                 id=2, address="456 Oak Ave", city="Medellin", price=350000000,

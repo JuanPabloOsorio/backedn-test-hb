@@ -79,7 +79,7 @@ class PropertyRepositoryTests(unittest.TestCase):
         mock_exec.all.return_value = properties
         self.mock_session.exec.return_value = mock_exec
 
-        filters = PropertyFilters(city="Bogota", year_built=None, condition=None)
+        filters = PropertyFilters(city="Bogota", year_built=None, status=None)
         result = self.repository.get_all(filters)
 
         self.assertEqual(len(result), 1)

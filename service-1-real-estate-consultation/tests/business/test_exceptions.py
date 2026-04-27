@@ -64,10 +64,10 @@ class TestApplicationErrorHierarchy:
         assert "City cannot be empty" in error.message
 
     def test_invalid_filter_error_condition(self):
-        """Test InvalidFilterError semantic message for condition."""
-        error = InvalidFilterError("property_condition", "invalid")
+        """Test InvalidFilterError semantic message for status."""
+        error = InvalidFilterError("status", "invalid")
         assert error.error_code == "BAD_REQUEST"
-        assert "Condition filter" in error.message
+        assert "Invalid search filter" in error.message
 
     def test_validation_error_address(self):
         """Test ValidationError semantic message for address."""

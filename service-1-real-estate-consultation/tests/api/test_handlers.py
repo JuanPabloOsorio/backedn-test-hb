@@ -28,7 +28,7 @@ class PropertyHandlerParseQueryParamsTests(unittest.TestCase):
         parsed = parse_qs(query_string.lstrip("?"))
         result = {}
         
-        for key in ["city", "year_built", "property_condition"]:
+        for key in ["city", "year_built", "status"]:
             if key in parsed and parsed[key]:
                 result[key] = parsed[key][0]
         
@@ -41,7 +41,7 @@ class PropertyHandlerParseQueryParamsTests(unittest.TestCase):
         
         self.assertEqual(params.get("city"), "Bogota")
         self.assertNotIn("year_built", params)
-        self.assertNotIn("property_condition", params)
+        self.assertNotIn("status", params)
 
     def test_parse_query_params_with_year_built_only(self) -> None:
         """Test parsing query string with year_built filter only."""
@@ -50,25 +50,25 @@ class PropertyHandlerParseQueryParamsTests(unittest.TestCase):
         
         self.assertEqual(params.get("year_built"), "2015")
         self.assertNotIn("city", params)
-        self.assertNotIn("property_condition", params)
+        self.assertNotIn("status", params)
 
-    def test_parse_query_params_with_property_condition_only(self) -> None:
-        """Test parsing query string with property_condition filter only."""
-        query_string = "?property_condition=nuevo"
+    def test_parse_query_params_with_status_only(self) -> None:
+        """Test parsing query string with status filter only."""
+        query_string = "?status=nuevo"
         params = self._parse_query_params(query_string)
         
-        self.assertEqual(params.get("property_condition"), "nuevo")
+        self.assertEqual(params.get("status"), "nuevo")
         self.assertNotIn("city", params)
         self.assertNotIn("year_built", params)
 
     def test_parse_query_params_with_all_filters(self) -> None:
         """Test parsing query string with all filters combined."""
-        query_string = "?city=Bogota&year_built=2015&property_condition=usado"
+        query_string = "?city=Bogota&year_built=2015&status=usado"
         params = self._parse_query_params(query_string)
         
         self.assertEqual(params.get("city"), "Bogota")
         self.assertEqual(params.get("year_built"), "2015")
-        self.assertEqual(params.get("property_condition"), "usado")
+        self.assertEqual(params.get("status"), "usado")
 
     def test_parse_query_params_empty_string_returns_empty_filters(self) -> None:
         """Test parsing empty query string returns empty filter dict."""
@@ -110,8 +110,8 @@ class PropertyHandlerGetPropertiesTests(unittest.TestCase):
             except ValueError:
                 pass
         
-        if "property_condition" in params:
-            filter_data["property_condition"] = params["property_condition"]
+        if "status" in params:
+            filter_data["status"] = params["status"]
         
         return PropertyFilterRequest(**filter_data)
 
@@ -151,8 +151,8 @@ class PropertyHandlerGetPropertiesTests(unittest.TestCase):
         if filters.year_built:
             result = [p for p in result if p.get("year_built") == filters.year_built]
         
-        if filters.property_condition:
-            result = [p for p in result if p.get("property_condition") == filters.property_condition]
+        if filters.status:
+            result = [p for p in result if p.get("status") == filters.status]
         
         return result
 
@@ -377,7 +377,7 @@ class EndToEndQueryParsingTests(unittest.TestCase):
         parsed = parse_qs(query_string.lstrip("?"))
         result = {}
         
-        for key in ["city", "year_built", "property_condition"]:
+        for key in ["city", "year_built", "status"]:
             if key in parsed and parsed[key]:
                 result[key] = parsed[key][0]
         
@@ -396,8 +396,8 @@ class EndToEndQueryParsingTests(unittest.TestCase):
             except ValueError:
                 raise ValueError(f"Invalid year_built: {params['year_built']}")
         
-        if "property_condition" in params:
-            filter_data["property_condition"] = params["property_condition"]
+        if "status" in params:
+            filter_data["status"] = params["status"]
         
         return PropertyFilterRequest(**filter_data)
 
@@ -445,12 +445,12 @@ class EndToEndQueryParsingTests(unittest.TestCase):
 
     def test_multiple_filters_in_chain(self) -> None:
         """Test chain processing multiple filters."""
-        query_string = "?city=Medellin&property_condition=nuevo&year_built=2020"
+        query_string = "?city=Medellin&status=nuevo&year_built=2020"
         response = self._handle_query_to_response(query_string)
         
         self.assertEqual(response["status_code"], 200)
         self.assertEqual(response["filters_applied"]["city"], "Medellin")
-        self.assertEqual(response["filters_applied"]["property_condition"], "nuevo")
+        self.assertEqual(response["filters_applied"]["status"], "nuevo")
         self.assertEqual(response["filters_applied"]["year_built"], 2020)
 
 
