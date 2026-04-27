@@ -14,7 +14,7 @@ DB_PASSWORD
 DB_NAME
 ```
 4. Ejecuta el script de inicializacion [start_server.py](service-1-real-estate-consultation/start_server.py) para iniciar el servidor HTTP en el puerto 8000 y el front end en el puerto 9000.
-```
+```python
 python service-1-real-estate-consultation/start_server.py
 ```
 5. Accede a la aplicación a través de tu navegador en http://localhost:9000
